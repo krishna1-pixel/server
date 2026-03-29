@@ -40,7 +40,17 @@ const app = express();
 
 // Middleware
 app.use(bodyParser.json());
-app.use(cors());
+// app.use(cors());
+
+
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://client-iota-five-79.vercel.app"
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
+}));
 
 // Load env variables
 dotenv.config();
